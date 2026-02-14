@@ -21,7 +21,7 @@ CREATE TYPE general_status AS ENUM ('PENDING', 'APPROVED', 'REJECTED');
 -- Создание таблиц
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(63) NOT NULL,
+    name VARCHAR(63),
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     "role" user_role NOT NULL DEFAULT 'USER'
@@ -126,3 +126,4 @@ INSERT INTO category (title) VALUES ('Горы');
 INSERT INTO category (title) VALUES ('Озера');
 INSERT INTO category (title) VALUES ('Культура');
 INSERT INTO category (title) VALUES ('Активный отдых');
+INSERT INTO users (name, email, password_hash, role) VALUES ('admin', 'admin@gmail.com', '$2a$10$Il9qPuOgnMnnW1aMWMXsP.7R5W1E2vqlBFDyTGV4oZumza6yYf0Xe', 'ADMIN'::user_role)

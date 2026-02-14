@@ -125,7 +125,7 @@ src/main/java/ru.kpfu.itis.sorokin/
 
 3. **Выполни SQL-скрипт для создания таблиц:**
    ```bash
-   psql -U postgres -d travelguru -f src/main/resources/schema.sql
+   psql -U postgres -d travelguru -f src/main/resources/init.sql
    ```
    <!-- [УКАЖИ ПУТЬ К SQL-СКРИПТУ] -->
 

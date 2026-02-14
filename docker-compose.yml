@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tourguru
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: tourguru
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: qwerty007
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init_scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:

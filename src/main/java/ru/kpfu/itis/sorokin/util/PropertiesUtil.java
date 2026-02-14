@@ -24,6 +24,13 @@ public final class PropertiesUtil {
     }
 
     public static String getValue(String key) {
+        String envKey = key.replace('.', '_').toUpperCase();
+        String envValue = System.getenv(envKey);
+
+        if (envValue != null && !envValue.isEmpty()) {
+            return envValue;
+        }
+
         return PROPERTIES.getProperty(key);
     }
 }
